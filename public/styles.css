@@ -98,6 +98,8 @@ button {
   color: var(--muted);
 }
 
+.phone-icon { display: none; }
+
 /* ── Hero ── */
 .hero {
   display: grid;
@@ -296,9 +298,21 @@ h1            { animation-delay: 0.18s; }
     --lw: 1px;
   }
 
-  .site-header  { display: grid; gap: 8px; }
+  .site-header  { gap: 16px; }
   .brand-name   { font-size: 24px; white-space: normal; }
-  .header-phone { justify-self: end; }
+  /* Mobil: Nummer als Telefon-Icon (dünnlinig, schwarz) */
+  .phone-text   { display: none; }
+  .phone-icon   { display: block; }
+  .header-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    margin-right: -9px;
+    color: var(--text);
+  }
 
   .nav-btn { font-size: 18.7px; }
 
