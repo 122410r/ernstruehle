@@ -104,7 +104,7 @@ button {
 
 h1 {
   margin: 0;
-  font-size: clamp(18px, 3.2vw, 44px);
+  font-size: clamp(15.3px, 2.72vw, 37.4px);
   font-weight: 400;
   letter-spacing: -0.06em;
   line-height: 1.01;
@@ -152,7 +152,7 @@ h1            { animation-delay: 0.18s; }
   padding: 0 var(--pad);
   border-bottom: var(--lw) solid var(--lc);
   font-family: inherit;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 300;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -278,7 +278,7 @@ h1            { animation-delay: 0.18s; }
   .brand-mark   { width: 30px; height: 30px; }
   .brand-name   { font-size: 24px; }
   .services-cell { font-size: 16px; }
-  .nav-btn { font-size: 24px; }
+  .nav-btn { font-size: 20.4px; }
 }
 
 /* ── Responsive: 560px ── */
@@ -292,7 +292,7 @@ h1            { animation-delay: 0.18s; }
   .brand-name   { font-size: 22px; white-space: normal; }
   .header-phone { justify-self: end; }
 
-  .nav-btn { font-size: 22px; }
+  .nav-btn { font-size: 18.7px; }
 
   /* Mobile: "Nutzen" komplett ausblenden, nur Tätigkeit + Material,
      dafür dürfen diese beiden wieder umbrechen statt zu überlaufen */
