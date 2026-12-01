@@ -21,7 +21,7 @@ function fitTitle() {
   probe.setAttribute("aria-hidden", "true");
   probe.style.cssText =
     "position:absolute;top:-9999px;left:0;visibility:hidden;white-space:nowrap;" +
-    "font:400 16px/1 Inter,Arial,Helvetica,sans-serif;letter-spacing:-0.06em;text-transform:uppercase;";
+    "font:400 16px/1 Inter,Arial,Helvetica,sans-serif;letter-spacing:0.015em;text-transform:uppercase;";
   document.body.appendChild(probe);
 
   let maxW = 0;
