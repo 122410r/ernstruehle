@@ -121,6 +121,24 @@ h1 {
   text-transform: uppercase;
 }
 
+/* ── „+ ALLES ANDERE AUCH“: Lichtschimmer, der langsam durch die Schrift zieht ── */
+.h1-sub {
+  background: linear-gradient(100deg, #000 0%, #000 42%, #c8c8c8 50%, #000 58%, #000 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s ease-in-out 1s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 100% 0; }
+  55%  { background-position: 0% 0; }
+  100% { background-position: 0% 0; }
+}
+
 /* ── Entrance animation ── */
 @keyframes fade-up {
   from { opacity: 0; }
@@ -142,6 +160,7 @@ h1            { animation-delay: 0.18s; }
 
 @media (prefers-reduced-motion: reduce) {
   .brand, .header-phone, h1, .nav { animation: none; opacity: 1; }
+  .h1-sub { animation: none; background: none; color: var(--text); -webkit-text-fill-color: currentColor; }
 }
 
 /* ── Bottom nav ── */
