@@ -413,20 +413,28 @@ h1            { animation-delay: 0.18s; }
 
 /* ── Responsive: 820px ── */
 @media (max-width: 820px) {
-  :root { --list-fs: 15px; }
+  :root { --list-fs: 18px; } /* Tablet: Listen etwas größer */
   .brand        { gap: 14px; }
   .brand-mark   { width: 36px; height: 36px; }
   .brand-name   { font-size: 28px; }
-  .services-cell { font-size: 15px; }
+  .services-cell { font-size: var(--list-fs); }
   /* Menüschrift hier 20,4 px → Name verkleinert ebenfalls 20,4 px */
   .site-header.is-compact .brand-mark { width: 26px; height: 26px; }
   .site-header.is-compact .brand-name { font-size: 20.4px; }
   .nav-btn { font-size: 20.4px; }
 }
 
+/* ── Tablet bis 900px: Spalte „Nutzen“ ausblenden, damit die Tabelle
+   ohne Umbruch und ohne seitliches Wischen in die Breite passt ── */
+@media (max-width: 900px) {
+  .services-table { grid-template-columns: max-content 1fr; }
+  .services-cell:nth-child(3) { display: none; }
+}
+
 /* ── Responsive: 560px ── */
 @media (max-width: 560px) {
   :root {
+    --list-fs: 15px;
     --pad: 16px;
     --lw: 1px;
   }
