@@ -123,11 +123,11 @@ button {
               font-size 0.4s ease-in-out;
 }
 
-/* verkleinert bleiben Logo + Name immer größer als die Menüschrift (22 px) */
+/* verkleinert: Name genau so groß wie die Listen-Überschriften (22 px), Logo im gleichen Verhältnis */
 .site-header.is-compact               { padding-top: 12px; padding-bottom: 12px; }
 .site-header.is-compact .brand        { gap: 16px; }
-.site-header.is-compact .brand-mark   { width: 30px; height: 30px; }
-.site-header.is-compact .brand-name   { font-size: 26px; }
+.site-header.is-compact .brand-mark   { width: 29px; height: 29px; }
+.site-header.is-compact .brand-name   { font-size: 22px; }
 .site-header.is-compact .header-phone { font-size: 15px; }
 
 /* Hintergrund: beim Öffnen sofort weiß, beim Schließen erst nach dem Zurückfahren durchsichtig */
@@ -376,9 +376,9 @@ h1            { animation-delay: 0.18s; }
   .brand-mark   { width: 36px; height: 36px; }
   .brand-name   { font-size: 28px; }
   .services-cell { font-size: 15px; }
-  /* Menüschrift hier 20,4 px → Name verkleinert 23 px */
-  .site-header.is-compact .brand-mark { width: 27px; height: 27px; }
-  .site-header.is-compact .brand-name { font-size: 23px; }
+  /* Menüschrift hier 20,4 px → Name verkleinert ebenfalls 20,4 px */
+  .site-header.is-compact .brand-mark { width: 26px; height: 26px; }
+  .site-header.is-compact .brand-name { font-size: 20.4px; }
   .nav-btn { font-size: 20.4px; }
 }
 
@@ -392,11 +392,11 @@ h1            { animation-delay: 0.18s; }
   .site-header  { gap: 16px; }
   .brand-name   { font-size: 24px; white-space: normal; }
   /* Mobil: Nummer als Telefon-Icon (dünnlinig, schwarz) */
-  /* Menüschrift mobil 18,7 px → Name verkleinert 21 px */
+  /* Menüschrift mobil 18,7 px → Name verkleinert ebenfalls 18,7 px */
   .site-header.is-compact               { padding-top: 10px; padding-bottom: 10px; }
   .site-header.is-compact .brand        { gap: 12px; }
   .site-header.is-compact .brand-mark   { width: 24px; height: 24px; }
-  .site-header.is-compact .brand-name   { font-size: 21px; }
+  .site-header.is-compact .brand-name   { font-size: 18.7px; }
   .site-header.is-compact .header-phone { margin-top: -10px; margin-bottom: -10px; }
   .site-header.is-compact .phone-icon   { width: 22px; height: 22px; }
   .phone-icon { transition: width 0.4s ease-in-out, height 0.4s ease-in-out; }
