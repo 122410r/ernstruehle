@@ -256,6 +256,31 @@ h1            { animation-delay: 0.18s; }
 
 .services-cell:last-child { padding-right: 0; }
 
+/* ── Lesbarkeit: Gruppen klar trennen, Tätigkeit dunkel hervorheben ── */
+.services-cell {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  color: #404040;
+  border-bottom: 0;
+  border-top: var(--lw) solid #e4e4e4;
+}
+
+.services-cell:nth-child(3) { color: var(--muted); }
+
+.services-row--group .services-cell { border-top-color: var(--lc); }
+
+.services-row--group .services-cell:first-child {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.services-row--head .services-cell {
+  border-top: 0;
+  border-bottom: var(--lw) solid var(--text);
+}
+
+.services-row--head + .services-row .services-cell { border-top: 0; }
+
 .services-row:last-child .services-cell { border-bottom: 0; }
 
 /* ── About rows (inside Über uns accordion) ── */
