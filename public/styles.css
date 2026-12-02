@@ -321,17 +321,19 @@ h1            { animation-delay: 0.18s; }
   /* Mobile: "Nutzen" komplett ausblenden, nur Tätigkeit + Material,
      dafür dürfen diese beiden wieder umbrechen statt zu überlaufen */
   .services-table {
-    grid-template-columns: 11ch 1fr;
+    grid-template-columns: max-content 1fr;
     overflow-x: visible;
   }
 
   .services-cell:last-child { display: none; }
 
+  /* Keine Umbrüche, keine Silbentrennung */
   .services-cell {
-    white-space: normal;
-    overflow-wrap: break-word;
-    hyphens: auto;
-    min-width: 0;
+    white-space: nowrap;
+    hyphens: manual;
+    padding-right: 16px;
+    /* skaliert mit der Breite, damit die längste Zeile ohne Umbruch passt */
+    font-size: min(15px, calc((100vw - 50px) / 27.6));
   }
 
   .impressum-inner {
