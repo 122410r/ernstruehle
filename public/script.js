@@ -82,10 +82,10 @@ function availableAccHeight() {
   const btns    = document.querySelectorAll(".nav-btn");
   const btnH    = btns.length ? btns[0].getBoundingClientRect().height : 0;
   const totalBtnH = btnH * btns.length;
-  // Linie oben am Menü + Linie unter der offenen Liste mitrechnen,
+  // Linie oben am Menü mitrechnen,
   // damit die Trennlinie zum Logo sichtbar bleibt
   const lw = nav ? parseFloat(getComputedStyle(nav).borderTopWidth) || 0 : 0;
-  return Math.max(80, window.innerHeight - headerH - totalBtnH - 2 * lw);
+  return Math.max(80, window.innerHeight - headerH - totalBtnH - lw);
 }
 
 function setupAccordion(btnId, panelId) {
