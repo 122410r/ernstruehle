@@ -36,7 +36,8 @@ function fitTitle() {
   const heroEl = heroTitle.closest(".hero");
   const pad = heroEl ? parseFloat(getComputedStyle(heroEl).paddingLeft) : 14;
   const availW = window.innerWidth - 2 * pad;
-  const fillRatio = 0.6885; // nochmals 15% kleiner (0.81 * 0.85)
+  // Desktop: 15% kleiner (0.81 * 0.85); Mobil: bildfüllend über die volle Breite
+  const fillRatio = window.innerWidth <= 560 ? 0.985 : 0.6885;
   heroTitle.style.fontSize = `${(availW / maxW) * 16 * fillRatio}px`;
 }
 
