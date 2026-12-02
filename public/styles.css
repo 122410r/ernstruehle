@@ -160,7 +160,8 @@ h1 {
 }
 
 /* ── „+ ALLES ANDERE AUCH“: Lichtschimmer, der langsam durch die Schrift zieht ── */
-.h1-sub {
+.h1-sub,
+.shimmer {
   background: linear-gradient(100deg, #000 0%, #000 42%, #c8c8c8 50%, #000 58%, #000 100%);
   background-size: 250% 100%;
   background-position: 100% 0;
@@ -199,7 +200,7 @@ h1            { animation-delay: 0.18s; }
 @media (prefers-reduced-motion: reduce) {
   .brand, .header-phone, h1, .nav { animation: none; opacity: 1; }
   .site-header, .brand, .brand-mark, .brand-name, .header-phone { transition: none; }
-  .h1-sub { animation: none; background: none; color: var(--text); -webkit-text-fill-color: currentColor; }
+  .h1-sub, .shimmer { animation: none; background: none; color: var(--text); -webkit-text-fill-color: currentColor; }
 }
 
 /* ── Bottom nav ── */
@@ -324,6 +325,47 @@ h1            { animation-delay: 0.18s; }
 
 .services-row:last-child .services-cell { border-bottom: 0; }
 
+/* ── Abschluss der Leistungen: „+ Alles andere auch“ + Anfrage-Button ── */
+.services-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 var(--pad);
+  padding: 24px 0 32px;
+  border-top: var(--lw) solid var(--lc);
+}
+
+.services-more {
+  margin: 0;
+  font-size: var(--list-fs);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Primär-Button nach Paket moormann: schwarz, eckig, leichte Versalschrift */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 24px;
+  border: var(--lw) solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--list-fs);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.24s ease-in-out, color 0.24s ease-in-out;
+}
+
+.btn-primary:hover { background: var(--bg); color: var(--text); }
+.btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* ── About rows (inside Über uns accordion) ── */
 .about-row {
   margin: 0;
@@ -436,6 +478,13 @@ h1            { animation-delay: 0.18s; }
   .impressum-inner {
     grid-template-columns: 1fr;
   }
+
+  .services-end {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .btn-primary { justify-content: center; }
 
   .footer-legal { justify-items: start; text-align: left; }
 }
