@@ -100,6 +100,23 @@ button {
 
 .phone-icon { display: none; }
 
+/* ── Kompakte Kopfzeile, solange eine Liste offen ist ── */
+.site-header,
+.brand,
+.brand-mark,
+.brand-name,
+.header-phone {
+  transition: padding 0.4s ease-in-out, gap 0.4s ease-in-out,
+              width 0.4s ease-in-out, height 0.4s ease-in-out,
+              font-size 0.4s ease-in-out;
+}
+
+body.is-compact .site-header { padding-top: 12px; padding-bottom: 12px; }
+body.is-compact .brand       { gap: 12px; }
+body.is-compact .brand-mark  { width: 22px; height: 22px; }
+body.is-compact .brand-name  { font-size: 18px; }
+body.is-compact .header-phone { font-size: 15px; }
+
 /* ── Hero ── */
 .hero {
   display: grid;
@@ -160,6 +177,7 @@ h1            { animation-delay: 0.18s; }
 
 @media (prefers-reduced-motion: reduce) {
   .brand, .header-phone, h1, .nav { animation: none; opacity: 1; }
+  .site-header, .brand, .brand-mark, .brand-name, .header-phone { transition: none; }
   .h1-sub { animation: none; background: none; color: var(--text); -webkit-text-fill-color: currentColor; }
 }
 
@@ -347,6 +365,10 @@ h1            { animation-delay: 0.18s; }
   .site-header  { gap: 16px; }
   .brand-name   { font-size: 24px; white-space: normal; }
   /* Mobil: Nummer als Telefon-Icon (dünnlinig, schwarz) */
+  body.is-compact .site-header { padding-top: 10px; padding-bottom: 10px; }
+  body.is-compact .brand-mark  { width: 20px; height: 20px; }
+  body.is-compact .brand-name  { font-size: 16px; }
+
   .phone-text   { display: none; }
   .phone-icon   { display: block; }
   .header-phone {

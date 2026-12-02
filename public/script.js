@@ -83,20 +83,40 @@ function setupAccordion(btnId, panelId) {
         panelMap[id].btn.setAttribute("aria-expanded", "false");
       }
     }
+    document.body.classList.add("is-compact");
     panel.style.maxHeight = `${availableAccHeight()}px`;
     panel.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
+    setTimeout(refitOpenPanel, 450); // falls kein transitionend kommt
   }
 
   function close() {
     panel.classList.remove("is-open");
     panel.style.maxHeight = "";
     btn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("is-compact");
   }
 
   btn.addEventListener("click", () =>
     panel.classList.contains("is-open") ? close() : open()
   );
+}
+
+/* Nach dem Schrumpfen der Kopfzeile die offene Liste neu vermessen */
+function refitOpenPanel() {
+  setOffsets();
+  for (const id in panelMap) {
+    const { panel } = panelMap[id];
+    if (panel.classList.contains("is-open")) {
+      panel.style.maxHeight = `${availableAccHeight()}px`;
+    }
+  }
+}
+const brandMark = document.querySelector(".brand-mark");
+if (brandMark) {
+  brandMark.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "height") refitOpenPanel();
+  });
 }
 
 /* ── Init ── */
