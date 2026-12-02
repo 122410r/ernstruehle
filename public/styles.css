@@ -368,6 +368,9 @@ h1            { animation-delay: 0.18s; }
   body.is-compact .site-header { padding-top: 10px; padding-bottom: 10px; }
   body.is-compact .brand-mark  { width: 20px; height: 20px; }
   body.is-compact .brand-name  { font-size: 16px; }
+  body.is-compact .header-phone { margin-top: -12px; margin-bottom: -12px; }
+  body.is-compact .phone-icon  { width: 20px; height: 20px; }
+  .phone-icon { transition: width 0.4s ease-in-out, height 0.4s ease-in-out; }
 
   .phone-text   { display: none; }
   .phone-icon   { display: block; }
