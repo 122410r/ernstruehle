@@ -46,7 +46,8 @@ const siteHeader = document.querySelector(".site-header");
 const nav        = document.querySelector(".nav");
 
 function setOffsets() {
-  const hh = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+  // immer die Höhe der großen Kopfzeile, damit der Claim beim Schrumpfen nicht wandert
+  const hh = siteHeader ? headerHeight(false) : 0;
   const nh = nav        ? nav.getBoundingClientRect().height        : 0;
   document.documentElement.style.setProperty("--header-h", `${hh}px`);
   document.documentElement.style.setProperty("--nav-h",    `${nh}px`);
@@ -61,10 +62,13 @@ const panelMap = {}; // panelId → { btn, panel }
 
 /* Höhe der verkleinerten Kopfzeile vorab messen (unsichtbare Kopie ohne Animation),
    damit die Liste direkt in ihrer Endhöhe aufgeht – ohne Zwischenstopp */
-function compactHeaderHeight() {
+function compactHeaderHeight() { return headerHeight(true); }
+
+function headerHeight(compact) {
   if (!siteHeader) return 0;
   const clone = siteHeader.cloneNode(true);
-  clone.classList.add("is-compact", "no-anim");
+  clone.classList.toggle("is-compact", compact);
+  clone.classList.add("no-anim");
   clone.setAttribute("aria-hidden", "true");
   clone.style.cssText = "position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;";
   document.body.appendChild(clone);

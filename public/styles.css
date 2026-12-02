@@ -18,7 +18,7 @@
   --accent: #000000;
   --bg: #ffffff;
   --surface: #fafafa;
-  --header-h: 0px;
+  --header-h: calc(2 * var(--pad) + 42px);
   --nav-h: 0px;
   --btn-h: clamp(36px, 5svh, 62px);
 }
@@ -50,13 +50,19 @@ button {
 .shell {
   display: grid;
   min-height: 100svh;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr;
+  /* Kopfzeile und Menü liegen fest über der Seite; der Claim bleibt stehen,
+     die Menüs rutschen beim Öffnen einfach darüber */
+  padding-top: var(--header-h);
+  padding-bottom: calc(3 * var(--btn-h) + 3 * var(--lw));
 }
 
 /* ── Header ── */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -188,7 +194,9 @@ h1            { animation-delay: 0.18s; }
 
 /* ── Bottom nav ── */
 .nav {
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   bottom: 0;
   z-index: 9;
   display: grid;
