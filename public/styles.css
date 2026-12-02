@@ -71,8 +71,12 @@ button {
   justify-content: space-between;
   gap: 24px;
   padding: var(--pad);
-  background: var(--bg);
+  /* durchsichtig, damit die Ü-Punkte des Claims nicht verdeckt werden;
+     weiß erst, wenn eine Liste darunter hochfährt */
+  background: transparent;
 }
+
+.site-header.is-compact { background: var(--bg); }
 
 .brand {
   display: inline-flex;
@@ -126,6 +130,10 @@ button {
 .site-header.is-compact .brand-name   { font-size: 26px; }
 .site-header.is-compact .header-phone { font-size: 15px; }
 
+/* Hintergrund: beim Öffnen sofort weiß, beim Schließen erst nach dem Zurückfahren durchsichtig */
+.site-header            { transition: padding 0.4s ease-in-out, background-color 0s linear 0.4s; }
+.site-header.is-compact { transition: padding 0.4s ease-in-out, background-color 0s; }
+
 /* zum Vorab-Vermessen der kompakten Höhe */
 .site-header.no-anim,
 .site-header.no-anim * { transition: none !important; animation: none !important; opacity: 1 !important; }
@@ -135,7 +143,7 @@ button {
   display: grid;
   align-items: start;
   padding: 0 var(--pad) clamp(10px, 2vh, 24px);
-  overflow: hidden;
+  overflow: visible; /* Ü-Punkte der ersten Zeile nicht abschneiden */
 }
 
 .hero-inner {}
