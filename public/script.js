@@ -59,8 +59,22 @@ function setOffsets() {
    Buttons weiterhin auf dem Bildschirm sichtbar bleiben). */
 const panelMap = {}; // panelId → { btn, panel }
 
+/* Höhe der verkleinerten Kopfzeile vorab messen (unsichtbare Kopie ohne Animation),
+   damit die Liste direkt in ihrer Endhöhe aufgeht – ohne Zwischenstopp */
+function compactHeaderHeight() {
+  if (!siteHeader) return 0;
+  const clone = siteHeader.cloneNode(true);
+  clone.classList.add("is-compact", "no-anim");
+  clone.setAttribute("aria-hidden", "true");
+  clone.style.cssText = "position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;";
+  document.body.appendChild(clone);
+  const h = clone.getBoundingClientRect().height;
+  clone.remove();
+  return h;
+}
+
 function availableAccHeight() {
-  const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 0;
+  const headerH = siteHeader ? compactHeaderHeight() : 0;
   const btns    = document.querySelectorAll(".nav-btn");
   const btnH    = btns.length ? btns[0].getBoundingClientRect().height : 0;
   const totalBtnH = btnH * btns.length;
@@ -83,40 +97,22 @@ function setupAccordion(btnId, panelId) {
         panelMap[id].btn.setAttribute("aria-expanded", "false");
       }
     }
-    document.body.classList.add("is-compact");
+    siteHeader && siteHeader.classList.add("is-compact");
     panel.style.maxHeight = `${availableAccHeight()}px`;
     panel.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
-    setTimeout(refitOpenPanel, 450); // falls kein transitionend kommt
   }
 
   function close() {
     panel.classList.remove("is-open");
     panel.style.maxHeight = "";
     btn.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("is-compact");
+    siteHeader && siteHeader.classList.remove("is-compact");
   }
 
   btn.addEventListener("click", () =>
     panel.classList.contains("is-open") ? close() : open()
   );
-}
-
-/* Nach dem Schrumpfen der Kopfzeile die offene Liste neu vermessen */
-function refitOpenPanel() {
-  setOffsets();
-  for (const id in panelMap) {
-    const { panel } = panelMap[id];
-    if (panel.classList.contains("is-open")) {
-      panel.style.maxHeight = `${availableAccHeight()}px`;
-    }
-  }
-}
-const brandMark = document.querySelector(".brand-mark");
-if (brandMark) {
-  brandMark.addEventListener("transitionend", (e) => {
-    if (e.propertyName === "height") refitOpenPanel();
-  });
 }
 
 /* ── Init ── */

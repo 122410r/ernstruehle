@@ -111,11 +111,16 @@ button {
               font-size 0.4s ease-in-out;
 }
 
-body.is-compact .site-header { padding-top: 12px; padding-bottom: 12px; }
-body.is-compact .brand       { gap: 12px; }
-body.is-compact .brand-mark  { width: 22px; height: 22px; }
-body.is-compact .brand-name  { font-size: 18px; }
-body.is-compact .header-phone { font-size: 15px; }
+/* verkleinert bleiben Logo + Name immer größer als die Menüschrift (22 px) */
+.site-header.is-compact               { padding-top: 12px; padding-bottom: 12px; }
+.site-header.is-compact .brand        { gap: 16px; }
+.site-header.is-compact .brand-mark   { width: 30px; height: 30px; }
+.site-header.is-compact .brand-name   { font-size: 26px; }
+.site-header.is-compact .header-phone { font-size: 15px; }
+
+/* zum Vorab-Vermessen der kompakten Höhe */
+.site-header.no-anim,
+.site-header.no-anim * { transition: none !important; animation: none !important; opacity: 1 !important; }
 
 /* ── Hero ── */
 .hero {
@@ -352,6 +357,9 @@ h1            { animation-delay: 0.18s; }
   .brand-mark   { width: 36px; height: 36px; }
   .brand-name   { font-size: 28px; }
   .services-cell { font-size: 15px; }
+  /* Menüschrift hier 20,4 px → Name verkleinert 23 px */
+  .site-header.is-compact .brand-mark { width: 27px; height: 27px; }
+  .site-header.is-compact .brand-name { font-size: 23px; }
   .nav-btn { font-size: 20.4px; }
 }
 
@@ -365,11 +373,13 @@ h1            { animation-delay: 0.18s; }
   .site-header  { gap: 16px; }
   .brand-name   { font-size: 24px; white-space: normal; }
   /* Mobil: Nummer als Telefon-Icon (dünnlinig, schwarz) */
-  body.is-compact .site-header { padding-top: 10px; padding-bottom: 10px; }
-  body.is-compact .brand-mark  { width: 20px; height: 20px; }
-  body.is-compact .brand-name  { font-size: 16px; }
-  body.is-compact .header-phone { margin-top: -12px; margin-bottom: -12px; }
-  body.is-compact .phone-icon  { width: 20px; height: 20px; }
+  /* Menüschrift mobil 18,7 px → Name verkleinert 21 px */
+  .site-header.is-compact               { padding-top: 10px; padding-bottom: 10px; }
+  .site-header.is-compact .brand        { gap: 12px; }
+  .site-header.is-compact .brand-mark   { width: 24px; height: 24px; }
+  .site-header.is-compact .brand-name   { font-size: 21px; }
+  .site-header.is-compact .header-phone { margin-top: -10px; margin-bottom: -10px; }
+  .site-header.is-compact .phone-icon   { width: 22px; height: 22px; }
   .phone-icon { transition: width 0.4s ease-in-out, height 0.4s ease-in-out; }
 
   .phone-text   { display: none; }
