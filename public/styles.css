@@ -333,7 +333,7 @@ h1            { animation-delay: 0.18s; }
     hyphens: manual;
     padding-right: 16px;
     /* skaliert mit der Breite, damit die längste Zeile ohne Umbruch passt */
-    font-size: min(15px, calc((100vw - 50px) / 27.6));
+    font-size: min(15px, calc((100vw - 50px) / 31));
   }
 
   .impressum-inner {
