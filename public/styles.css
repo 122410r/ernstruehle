@@ -56,7 +56,7 @@ button {
   /* Kopfzeile und Menü liegen fest über der Seite; der Claim bleibt stehen,
      die Menüs rutschen beim Öffnen einfach darüber */
   padding-top: var(--header-h);
-  padding-bottom: calc(3 * var(--btn-h) + 3 * var(--lw));
+  padding-bottom: calc(4.2 * var(--btn-h) + 3 * var(--lw)); /* 2 Buttons + Impressum-Sockel (2,2-fach) */
 }
 
 /* ── Header ── */
@@ -240,6 +240,21 @@ h1            { animation-delay: 0.18s; }
 
 /* Button looks "pressed" while its list is open — stays in its fixed
    slot, the list opens directly underneath it, buttons above/below don't move */
+/* Impressum als Sockel: höher und grau hinterlegt, solange es zu ist.
+   Der Text steht auf derselben Höhe wie in einem normalen Button. */
+#nav-impressum {
+  height: calc(var(--btn-h) * 2.2);
+  align-items: flex-start;
+  padding-top: calc((var(--btn-h) - 1.15em) / 2);
+  background: #ededed;
+  transition: background 0.24s ease-in-out, color 0.24s ease-in-out, height 0.4s ease-in-out;
+}
+
+#nav-impressum:hover,
+#nav-impressum[aria-expanded="true"] { background: var(--text); color: var(--bg); }
+
+#nav-impressum[aria-expanded="true"] { height: var(--btn-h); }
+
 .nav-btn[aria-expanded="true"] {
   background: var(--text);
   color: var(--bg);

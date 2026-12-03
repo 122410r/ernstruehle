@@ -77,11 +77,15 @@ function headerHeight(compact) {
   return h;
 }
 
-function availableAccHeight() {
+const PLINTH = 2.2; // Impressum-Sockel ist 2,2-mal so hoch wie ein Button (siehe CSS)
+
+function availableAccHeight(openBtn) {
   const headerH = siteHeader ? compactHeaderHeight() : 0;
-  const btns    = document.querySelectorAll(".nav-btn");
+  const btns    = [...document.querySelectorAll(".nav-btn")];
   const btnH    = btns.length ? btns[0].getBoundingClientRect().height : 0;
-  const totalBtnH = btnH * btns.length;
+  // Zielhöhen rechnen (nicht messen), weil der Sockel gerade animieren kann
+  const totalBtnH = btns.reduce((sum, b) =>
+    sum + (b.id === "nav-impressum" && b !== openBtn ? btnH * PLINTH : btnH), 0);
   // Linie oben am Menü mitrechnen,
   // damit die Trennlinie zum Logo sichtbar bleibt
   const lw = nav ? parseFloat(getComputedStyle(nav).borderTopWidth) || 0 : 0;
@@ -105,7 +109,7 @@ function setupAccordion(btnId, panelId) {
       }
     }
     siteHeader && siteHeader.classList.add("is-compact");
-    panel.style.maxHeight = `${availableAccHeight()}px`;
+    panel.style.maxHeight = `${availableAccHeight(btn)}px`;
     panel.classList.add("is-open");
     btn.setAttribute("aria-expanded", "true");
   }
@@ -132,9 +136,9 @@ window.addEventListener("resize", () => {
   fitTitle();
   // Offenes Panel bei Größenänderung neu vermessen, damit alle Buttons sichtbar bleiben
   for (const id in panelMap) {
-    const { panel } = panelMap[id];
+    const { panel, btn } = panelMap[id];
     if (panel.classList.contains("is-open")) {
-      panel.style.maxHeight = `${availableAccHeight()}px`;
+      panel.style.maxHeight = `${availableAccHeight(btn)}px`;
     }
   }
 });
