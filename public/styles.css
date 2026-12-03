@@ -250,14 +250,16 @@ h1            { animation-delay: 0.18s; }
   transition: background 0.24s ease-in-out, color 0.24s ease-in-out, height 0.4s ease-in-out;
 }
 
-#nav-impressum:hover,
-#nav-impressum[aria-expanded="true"] { background: var(--text); color: var(--bg); }
+#nav-impressum:hover { background: var(--text); color: var(--bg); }
+#nav-impressum[aria-expanded="true"],
+#nav-impressum[aria-expanded="true"]:hover { background: #ededed; color: var(--text); }
 
 #nav-impressum[aria-expanded="true"] { height: var(--btn-h); }
 
-.nav-btn[aria-expanded="true"] {
-  background: var(--text);
-  color: var(--bg);
+.nav-btn[aria-expanded="true"],
+.nav-btn[aria-expanded="true"]:hover {
+  background: #ededed; /* ausgeklappte Überschrift grau statt schwarz */
+  color: var(--text);
 }
 
 /* ── Accordion panel — opens directly below its own button, in place.
